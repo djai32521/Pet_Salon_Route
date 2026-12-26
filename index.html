@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>댕댕이 미용차 — 길을 그려 반려동물 손님을 찾아가는 경로 퍼즐</title>
+<meta name="description" content="지도 위에 손가락으로 길을 그리면 이동식 미용차가 그대로 달려 강아지와 고양이 손님을 씻겨 주는 무료 경로 퍼즐 게임. 예약 시간, 물탱크, 공사, 비, 차 두 대까지 설치와 API 키 없이 플레이할 수 있습니다.">
+<link rel="canonical" href="https://djai32521.github.io/Pet_Salon_Route/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="댕댕이 미용차 — 길을 그려 반려동물 손님을 찾아가는 경로 퍼즐">
+<meta property="og:description" content="길을 그리면 미용차가 달려갑니다. 예약 시간에 맞춰 온 동네를 반짝이게! 설치 없이 바로 플레이.">
+<meta property="og:url" content="https://djai32521.github.io/Pet_Salon_Route/">
+<meta property="og:image" content="https://djai32521.github.io/Pet_Salon_Route/og.png">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff5c4d'/><ellipse cx='50' cy='62' rx='21' ry='17' fill='%23fff'/><circle cx='25' cy='45' r='9' fill='%23fff'/><circle cx='41' cy='30' r='10' fill='%23fff'/><circle cx='60' cy='30' r='10' fill='%23fff'/><circle cx='76' cy='45' r='9' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="homeBtn" class="brand" data-i18n="appName">댕댕이 미용차</button>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="soundBtn" aria-label="sound">🔊</button><button id="langBtn" aria-label="language">EN</button><button id="keyBtn" data-i18n="apiKey">API 키</button></div>
+</header>
+<main id="menu">
+  <section class="hero">
+    <div class="copy"><h1 data-i18n="heroT"></h1><p data-i18n="heroD"></p><button id="startBtn" class="primary big"></button></div>
+    <div class="show"><canvas id="heroCv" aria-hidden="true"></canvas></div>
+  </section>
+  <section><h2 data-i18n="days"></h2><div id="days" class="days"></div></section>
+  <section class="two"><div id="endBox"></div><div id="cloudBox"></div></section>
+  <section><h2 data-i18n="dex"></h2><p class="sub" id="dexN"></p><div id="dex" class="dex"></div></section>
+  <section class="guest"><div><h2 data-i18n="guestT"></h2><p data-i18n="guestD"></p><button id="guestBtn" class="primary"></button></div><div id="guestCard"></div></section>
+  <p class="fict" data-i18n="fict"></p>
+</main>
+<section id="play" hidden>
+  <div class="bar"><button id="quitBtn" data-i18n="quit"></button><b id="pName"></b><span class="clk"><small data-i18n="nowT"></small><b id="pNow"></b></span><span class="clk"><small id="pEndL"></small><b id="pEnd"></b></span><span class="clk"><small data-i18n="goal"></small><b id="pGoal"></b></span><span id="pRun"></span></div>
+  <div id="msg" role="status"></div>
+  <div id="map"><canvas id="cv" tabindex="0" aria-label="map"></canvas></div>
+  <aside id="side">
+    <div id="vans"></div>
+    <div id="list"></div>
+    <canvas id="cam" width="480" height="300" hidden></canvas>
+  </aside>
+  <div class="acts"><button id="undoBtn" data-i18n="undo"></button><button id="clearBtn" data-i18n="clear"></button><button id="goBtn" class="primary" data-i18n="depart"></button><button id="fastBtn" data-i18n="fast" hidden aria-pressed="false"></button><button id="againBtn" data-i18n="retry" hidden></button></div>
+</section>
+<div id="sheet" class="over" hidden></div>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Pet_Salon_Route" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="keyDlg"><form method="dialog">
+  <h3 data-i18n="keyTitle"></h3><p data-i18n="keyHelp"></p>
+  <label>API Key<input id="keyIn" type="password" autocomplete="off"></label>
+  <label><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" placeholder="gemini-…" hidden>
+  <div class="row"><button value="cancel" data-i18n="cancel"></button><button id="keySave" value="ok" class="primary" data-i18n="save"></button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
